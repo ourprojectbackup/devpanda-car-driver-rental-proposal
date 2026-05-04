@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coimbatore Acting Driver App — Digital Transformation Proposal</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #f5f4f0;
+    color: #1a1a18;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .print-btn {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: #1a1a18;
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    z-index: 999;
+  }
+  .print-btn:hover { background: #333; }
+
+  @media print {
+    .print-btn { display: none; }
+    body { background: #fff; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; color-adjust: exact !important; }
+    .page { box-shadow: none; margin: 0; border-radius: 0; page-break-after: always; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    .page:last-child { page-break-after: avoid; }
+    * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; color-adjust: exact !important; }
+  }
+
+  .page {
+    width: 794px;
+    min-height: 1123px;
+    background: #fff;
+    margin: 24px auto;
+    border-radius: 8px;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.10);
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* ── COVER PAGE ── */
+  .cover {
+    background: #1a1a18;
+    min-height: 1123px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 60px 56px;
+  }
+  .cover-tag { font-size: 11px; color: #888; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 60px; }
+  .cover-title { font-size: 42px; font-weight: 700; color: #fff; line-height: 1.15; margin-bottom: 16px; }
+  .cover-sub { font-size: 16px; color: #888; max-width: 480px; line-height: 1.6; margin-bottom: 48px; }
+  .cover-chips { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 60px; }
+  .chip { background: #2a2a28; border-radius: 20px; padding: 6px 16px; font-size: 12px; color: #aaa; }
+  .chip.accent { background: #D85A30; color: #fff; }
+  .cover-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; border-top: 0.5px solid #333; padding-top: 32px; }
+  .cover-stat-n { font-size: 28px; font-weight: 700; color: #fff; }
+  .cover-stat-l { font-size: 11px; color: #666; margin-top: 4px; }
+  .cover-footer { font-size: 11px; color: #555; border-top: 0.5px solid #2a2a28; padding-top: 20px; display: flex; justify-content: space-between; }
+
+  /* ── SECTION PAGES ── */
+  .page-inner { padding: 48px 52px; }
+  .section-badge { display: inline-block; font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 12px; border-radius: 20px; margin-bottom: 12px; }
+  .badge-red { background: #FCEBEB; color: #A32D2D; }
+  .badge-orange { background: #FAEEDA; color: #854F0B; }
+  .badge-green { background: #E1F5EE; color: #085041; }
+  .badge-blue { background: #E6F1FB; color: #0C447C; }
+  .badge-purple { background: #EEEDFE; color: #3C3489; }
+  .badge-dark { background: #1a1a18; color: #fff; }
+
+  .page-title { font-size: 26px; font-weight: 700; color: #1a1a18; margin-bottom: 6px; }
+  .page-sub { font-size: 13px; color: #666; margin-bottom: 32px; max-width: 560px; }
+
+  .divider { border: none; border-top: 0.5px solid #e8e6e0; margin: 24px 0; }
+
+  /* ── INFOGRAPHIC 1 — PROBLEM ── */
+  .flow-steps { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 28px; }
+  .flow-step { display: flex; align-items: flex-start; gap: 12px; background: #f9f8f5; border-radius: 8px; padding: 12px 14px; }
+  .step-num { width: 24px; height: 24px; border-radius: 50%; background: #FCEBEB; color: #A32D2D; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .step-text { font-size: 12px; color: #333; line-height: 1.5; }
+  .step-text strong { color: #A32D2D; }
+
+  .pain-metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 20px; }
+  .pain-card { background: #FCEBEB; border-radius: 8px; padding: 14px 12px; text-align: center; }
+  .pain-card .n { font-size: 22px; font-weight: 700; color: #A32D2D; }
+  .pain-card .l { font-size: 10px; color: #791F1F; margin-top: 4px; line-height: 1.4; }
+
+  .bottom-line { background: #1a1a18; color: #fff; border-radius: 8px; padding: 14px 20px; font-size: 13px; font-weight: 500; text-align: center; }
+
+  /* ── INFOGRAPHIC 2 — MARKET ── */
+  .comp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
+  .comp-card { border: 0.5px solid #e8e6e0; border-radius: 8px; padding: 14px 16px; }
+  .comp-name { font-size: 15px; font-weight: 700; color: #1a1a18; margin-bottom: 2px; }
+  .comp-sub { font-size: 10px; color: #999; margin-bottom: 10px; }
+  .comp-facts { font-size: 11px; color: #444; line-height: 1.8; }
+  .comp-facts span { font-weight: 600; color: #1a1a18; }
+  .has-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+  .has-tag { font-size: 10px; padding: 2px 8px; border-radius: 10px; font-weight: 500; }
+  .has-yes { background: #E1F5EE; color: #085041; }
+  .has-no { background: #FCEBEB; color: #A32D2D; }
+  .gap-label { font-size: 10px; color: #A32D2D; font-weight: 600; margin-top: 8px; }
+  .gap-text { font-size: 11px; color: #666; }
+
+  .local-table { width: 100%; border-collapse: collapse; font-size: 11px; }
+  .local-table th { text-align: left; padding: 8px 10px; background: #f9f8f5; color: #666; font-weight: 600; border-bottom: 0.5px solid #e8e6e0; }
+  .local-table td { padding: 8px 10px; border-bottom: 0.5px solid #f0eeea; color: #333; }
+  .local-table tr:last-child td { border-bottom: none; }
+  .tick { color: #085041; font-weight: 700; }
+  .cross { color: #A32D2D; }
+  .warn { color: #854F0B; }
+
+  /* ── INFOGRAPHIC 3 — PRO CON ── */
+  .procon-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .procon-card { border: 0.5px solid #e8e6e0; border-radius: 8px; overflow: hidden; }
+  .procon-head { padding: 10px 14px; font-size: 13px; font-weight: 700; }
+  .procon-body { padding: 12px 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .pro-list, .con-list { }
+  .pro-list .label { font-size: 10px; font-weight: 700; color: #085041; margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.06em; }
+  .con-list .label { font-size: 10px; font-weight: 700; color: #A32D2D; margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.06em; }
+  .pro-list li, .con-list li { font-size: 11px; color: #444; margin-bottom: 4px; list-style: none; padding-left: 12px; position: relative; }
+  .pro-list li:before { content: '+'; position: absolute; left: 0; color: #085041; font-weight: 700; }
+  .con-list li:before { content: '−'; position: absolute; left: 0; color: #A32D2D; font-weight: 700; }
+  .gap-strip { background: #FAEEDA; padding: 8px 14px; font-size: 11px; color: #633806; }
+  .gap-strip strong { font-weight: 600; }
+
+  /* ── INFOGRAPHIC 4 — FLOWS ── */
+  .three-flows { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+  .flow-col { border-radius: 8px; overflow: hidden; }
+  .flow-head { padding: 12px 14px; font-size: 12px; font-weight: 700; }
+  .flow-list { padding: 10px 14px; }
+  .flow-list li { font-size: 11px; color: #333; margin-bottom: 7px; list-style: none; display: flex; align-items: flex-start; gap: 8px; }
+  .flow-list li .n { font-size: 10px; font-weight: 700; width: 16px; height: 16px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+  .cust-head { background: #E1F5EE; color: #085041; }
+  .cust-n { background: #085041; color: #fff; font-size: 9px; }
+  .driv-head { background: #E6F1FB; color: #0C447C; }
+  .driv-n { background: #0C447C; color: #fff; font-size: 9px; }
+  .adm-head { background: #FAEEDA; color: #633806; }
+  .adm-n { background: #633806; color: #fff; font-size: 9px; }
+
+  .zero-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 16px; }
+  .zero-card { border-radius: 8px; padding: 12px 14px; text-align: center; }
+  .zero-n { font-size: 28px; font-weight: 800; }
+  .zero-l { font-size: 11px; margin-top: 2px; }
+
+  /* ── INFOGRAPHIC 5 — FEATURES ── */
+  .feat-section { margin-bottom: 20px; }
+  .feat-section-title { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 10px; padding-bottom: 6px; border-bottom: 0.5px solid #e8e6e0; }
+  .feat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+  .feat-item { display: flex; align-items: flex-start; gap: 8px; background: #f9f8f5; border-radius: 6px; padding: 9px 11px; }
+  .feat-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; margin-top: 4px; }
+  .feat-text-wrap .ft { font-size: 11px; font-weight: 600; color: #1a1a18; }
+  .feat-text-wrap .fs { font-size: 10px; color: #888; margin-top: 1px; }
+
+  /* ── INFOGRAPHIC 6 — BEFORE AFTER ── */
+  .ba-table { width: 100%; border-collapse: collapse; }
+  .ba-table thead tr th { padding: 10px 12px; font-size: 11px; font-weight: 700; text-align: left; }
+  .ba-table thead .th-metric { background: #f9f8f5; color: #666; }
+  .ba-table thead .th-before { background: #FCEBEB; color: #A32D2D; }
+  .ba-table thead .th-after { background: #E1F5EE; color: #085041; }
+  .ba-table tbody tr td { padding: 9px 12px; font-size: 12px; border-bottom: 0.5px solid #f0eeea; vertical-align: top; }
+  .ba-table tbody tr:last-child td { border-bottom: none; }
+  .ba-table tbody .td-metric { background: #fafaf8; font-weight: 600; color: #1a1a18; }
+  .ba-table tbody .td-before { background: #fffbfb; color: #791F1F; }
+  .ba-table tbody .td-after { background: #fafffe; color: #085041; font-weight: 500; }
+  .ba-table tbody tr:nth-child(even) .td-metric { background: #f5f4f0; }
+  .ba-table tbody tr:nth-child(even) .td-before { background: #fef6f6; }
+  .ba-table tbody tr:nth-child(even) .td-after { background: #f5fefb; }
+
+  .ba-summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 20px; }
+  .ba-sum-card { border-radius: 8px; padding: 16px; text-align: center; }
+  .ba-sum-n { font-size: 28px; font-weight: 800; }
+  .ba-sum-l { font-size: 11px; margin-top: 4px; }
+
+  /* ── INFOGRAPHIC 7 — GROWTH ── */
+  .growth-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px; }
+  .growth-col { }
+  .g-title { font-size: 12px; font-weight: 700; margin-bottom: 10px; color: #1a1a18; }
+  .g-row { display: flex; justify-content: space-between; padding: 8px 12px; border-radius: 6px; margin-bottom: 5px; font-size: 12px; }
+  .g-row .g-label { color: #666; }
+  .g-row .g-val { font-weight: 600; color: #1a1a18; }
+  .g-row.before-row { background: #FCEBEB; }
+  .g-row.before-row .g-label { color: #791F1F; }
+  .g-row.before-row .g-val { color: #A32D2D; }
+  .g-row.after-row { background: #E1F5EE; }
+  .g-row.after-row .g-label { color: #085041; }
+  .g-row.after-row .g-val { color: #0F6E56; }
+
+  .revenue-streams { margin-bottom: 20px; }
+  .stream-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .stream-card { border: 0.5px solid #e8e6e0; border-radius: 8px; padding: 12px; }
+  .stream-icon { font-size: 18px; margin-bottom: 6px; }
+  .stream-name { font-size: 11px; font-weight: 700; color: #1a1a18; margin-bottom: 3px; }
+  .stream-desc { font-size: 10px; color: #888; }
+
+  .timeline-section { }
+  .timeline-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .tl-card { border-radius: 8px; padding: 12px 14px; }
+  .tl-mo { font-size: 10px; font-weight: 700; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.05em; }
+  .tl-items { font-size: 11px; line-height: 1.6; }
+  .tl-target { font-size: 12px; font-weight: 700; margin-top: 6px; }
+
+  /* ── PHASE SUMMARY PAGE ── */
+  .phase-row { display: grid; grid-template-columns: 80px 1fr 120px; gap: 0; margin-bottom: 8px; border-radius: 8px; overflow: hidden; }
+  .phase-tag-cell { padding: 14px 16px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; text-align: center; }
+  .phase-content { padding: 14px 18px; background: #f9f8f5; }
+  .phase-name { font-size: 13px; font-weight: 700; color: #1a1a18; margin-bottom: 3px; }
+  .phase-desc { font-size: 11px; color: #666; line-height: 1.5; }
+  .phase-cost-cell { padding: 14px 16px; display: flex; flex-direction: column; align-items: flex-end; justify-content: center; background: #f0eeea; }
+  .phase-cost-n { font-size: 14px; font-weight: 700; color: #1a1a18; }
+  .phase-cost-l { font-size: 10px; color: #999; }
+
+  .total-box { background: #1a1a18; color: #fff; border-radius: 8px; padding: 18px 24px; display: flex; justify-content: space-between; align-items: center; margin-top: 16px; }
+  .total-left .tl-label { font-size: 11px; color: #888; }
+  .total-left .tl-val { font-size: 22px; font-weight: 800; color: #fff; }
+  .total-right { text-align: right; }
+  .total-right .tr-label { font-size: 11px; color: #888; }
+  .total-right .tr-val { font-size: 16px; font-weight: 700; color: #EF9F27; }
+
+  .market-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 16px; }
+  .market-card { background: #f9f8f5; border-radius: 8px; padding: 14px; }
+  .market-n { font-size: 22px; font-weight: 800; color: #1a1a18; }
+  .market-l { font-size: 11px; color: #666; margin-top: 3px; }
+
+  .winning-edge { margin-top: 20px; }
+  .edge-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .edge-card { background: #EEEDFE; border-radius: 8px; padding: 12px; }
+  .edge-title { font-size: 11px; font-weight: 700; color: #3C3489; margin-bottom: 3px; }
+  .edge-desc { font-size: 10px; color: #534AB7; line-height: 1.4; }
+
+  .page-number { position: absolute; bottom: 24px; right: 40px; font-size: 10px; color: #ccc; }
+  .page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px; padding-bottom: 14px; border-bottom: 0.5px solid #e8e6e0; }
+  .page-header-title { font-size: 11px; color: #999; letter-spacing: 0.05em; }
+  .page-header-infographic { font-size: 11px; font-weight: 700; color: #D85A30; }
+</style>
+</head>
+<body>
+
+<button class="print-btn" onclick="window.print()">Save as PDF</button>
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- PAGE 1 — COVER -->
+<!-- ══════════════════════════════════════════════ -->
+<div class="page">
+  <div class="cover">
+    <div>
+      <div class="cover-tag">Confidential Proposal · 2026 · Coimbatore, Tamil Nadu</div>
+      <div class="cover-title">Digitalizing Coimbatore's<br>Acting Driver Market</div>
+      <div class="cover-sub">A complete digital transformation proposal — replacing 100% of manual operations with a scalable app platform that makes your client the first truly digital acting driver service in Coimbatore.</div>
+      <div class="cover-chips">
+        <span class="chip accent">First mover in CBE</span>
+        <span class="chip">React Native App</span>
+        <span class="chip">Tamil UI</span>
+        <span class="chip">WhatsApp Bot</span>
+        <span class="chip">Live Tracking</span>
+        <span class="chip">CAREVIA Partnership</span>
+        <span class="chip">4 Phases · 12 Months</span>
+      </div>
+    </div>
+    <div>
+      <div class="cover-stats">
+        <div>
+          <div class="cover-stat-n">76</div>
+          <div class="cover-stat-l">Features planned across all phases</div>
+        </div>
+        <div>
+          <div class="cover-stat-n">4</div>
+          <div class="cover-stat-l">Phases over 12 months</div>
+        </div>
+        <div>
+          <div class="cover-stat-n">₹7.2L</div>
+          <div class="cover-stat-l">Starting investment (total min)</div>
+        </div>
+        <div>
+          <div class="cover-stat-n">3×</div>
+          <div class="cover-stat-l">Revenue growth projected Year 1</div>
+        </div>
+      </div>
+    </div>
+    <div class="cover-footer">
+      <span>Prepared for: Coimbatore Acting Driver Service</span>
+      <span>In partnership with CAREVIA · 2026</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- PAGE 2 — INFOGRAPHIC 1: THE PROBLEM -->
+<!-- ══════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-inner">
+    <div class="page-header">
+      <span class="page-header-title">Coimbatore Acting Driver App · Digital Transformation Proposal</span>
+      <span class="page-header-infographic">Infographic 1 of 7</span>
+    </div>
+    <div class="section-badge badge-red">The Problem</div>
+    <div class="page-title">How a Coimbatore Company Runs in 2026 — Still Stuck in 2005</div>
+    <div class="page-sub">Every single step is manual. Every single day. No data, no tracking, no growth — just memory and paper.</div>
+
+    <div class="flow-steps">
+      <div class="flow-step"><div class="step-num">1</div><div class="step-text">Customer calls or WhatsApp messages the company — <strong>staff must be available</strong></div></div>
+      <div class="flow-step"><div class="step-num">2</div><div class="step-text">Staff picks up — <strong>if busy, customer waits</strong> or calls a competitor</div></div>
+      <div class="flow-step"><div class="step-num">3</div><div class="step-text">Staff <strong>manually searches paper register</strong> for available drivers</div></div>
+      <div class="flow-step"><div class="step-num">4</div><div class="step-text">Staff <strong>calculates price in their head</strong> — errors happen</div></div>
+      <div class="flow-step"><div class="step-num">5</div><div class="step-text">Staff <strong>manually types and sends SMS</strong> to customer with price</div></div>
+      <div class="flow-step"><div class="step-num">6</div><div class="step-text">Customer reads SMS and <strong>replies YES or NO</strong> — 10–30 min delay</div></div>
+      <div class="flow-step"><div class="step-num">7</div><div class="step-text">If YES — staff <strong>writes booking in paper register</strong></div></div>
+      <div class="flow-step"><div class="step-num">8</div><div class="step-text">Staff manually sends <strong>confirmation SMS to customer</strong></div></div>
+      <div class="flow-step"><div class="step-num">9</div><div class="step-text">Staff manually sends <strong>another SMS to the driver</strong> chosen</div></div>
+      <div class="flow-step"><div class="step-num">10</div><div class="step-text">Driver and customer <strong>coordinate separately</strong> — more phone calls</div></div>
+      <div class="flow-step"><div class="step-num">11</div><div class="step-text">Trip happens — <strong>payment collected in cash</strong>, no receipt given</div></div>
+      <div class="flow-step"><div class="step-num">12</div><div class="step-text">Staff <strong>manually updates the register</strong> — trip is marked done</div></div>
+    </div>
+
+    <div class="pain-metrics">
+      <div class="pain-card">
+        <div class="n">45 min</div>
+        <div class="l">Average time from inquiry to confirmed booking</div>
+      </div>
+      <div class="pain-card">
+        <div class="n">4–6 hrs</div>
+        <div class="l">Staff hours lost daily on manual SMS and calls</div>
+      </div>
+      <div class="pain-card">
+        <div class="n">30%</div>
+        <div class="l">Inquiries lost because staff was busy or slow</div>
+      </div>
+      <div class="pain-card">
+        <div class="n">₹40K</div>
+        <div class="l">Revenue lost monthly from missed bookings (est.)</div>
+      </div>
+    </div>
+
+    <div class="bottom-line">
+      "No data. No tracking. No growth. Just memory and paper — in 2026."
+    </div>
+  </div>
+  <div class="page-number">2</div>
+</div>
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- PAGE 3 — INFOGRAPHIC 2: MARKET LANDSCAPE -->
+<!-- ══════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-inner">
+    <div class="page-header">
+      <span class="page-header-title">Coimbatore Acting Driver App · Digital Transformation Proposal</span>
+      <span class="page-header-infographic">Infographic 2 of 7</span>
+    </div>
+    <div class="section-badge badge-orange">Market Landscape</div>
+    <div class="page-title">Who's Doing What Digitally — National vs Local</div>
+    <div class="page-sub">4 national players. 6 local Coimbatore players. Zero of them have a real working digital platform built for Coimbatore users.</div>
+
+    <div class="comp-grid">
+      <div class="comp-card">
+        <div class="comp-name">DriveU <span style="font-size:10px;background:#FCEBEB;color:#A32D2D;padding:2px 8px;border-radius:10px;margin-left:6px;font-weight:600;">Biggest threat</span></div>
+        <div class="comp-sub">Founded 2015 · ₹111.8 Cr revenue FY25 · 1 Lakh+ drivers · Just entered Coimbatore Nov 2025</div>
+        <div class="comp-facts">Trips: <span>90 Lakh+</span> · Cities: <span>11</span> · Rating: <span>4.1/5</span></div>
+        <div class="has-row">
+          <span class="has-tag has-yes">App ✓</span><span class="has-tag has-yes">Live tracking ✓</span><span class="has-tag has-yes">Online pay ✓</span>
+          <span class="has-tag has-no">Tamil UI ✗</span><span class="has-tag has-no">Local support ✗</span>
+        </div>
+        <div class="gap-label">Gap to exploit:</div>
+        <div class="gap-text">Zero local trust in CBE. Thin driver supply. #1 complaint = last-minute cancellations after confirmed booking.</div>
+      </div>
+      <div class="comp-card">
+        <div class="comp-name">EziDriver <span style="font-size:10px;background:#E1F5EE;color:#085041;padding:2px 8px;border-radius:10px;margin-left:6px;font-weight:600;">Best quality</span></div>
+        <div class="comp-sub">Founded 2009 · 37 Lakh+ bookings · 15+ years · Bangalore & Chennai only</div>
+        <div class="comp-facts">Cities: <span>2 only</span> · Coimbatore presence: <span>None</span></div>
+        <div class="has-row">
+          <span class="has-tag has-yes">App ✓</span><span class="has-tag has-yes">SOS button ✓</span>
+          <span class="has-tag has-no">CBE ✗</span><span class="has-tag has-no">Tamil UI ✗</span><span class="has-tag has-no">Corp portal ✗</span>
+        </div>
+        <div class="gap-label">Gap to exploit:</div>
+        <div class="gap-text">Completely absent in Coimbatore. Replicate their quality model and deploy it locally first.</div>
+      </div>
+      <div class="comp-card">
+        <div class="comp-name">uDrivo <span style="font-size:10px;background:#E6F1FB;color:#0C447C;padding:2px 8px;border-radius:10px;margin-left:6px;font-weight:600;">Rising player</span></div>
+        <div class="comp-sub">Newer entrant · Metro focus only · Heavy SEO and marketing</div>
+        <div class="comp-facts">CBE presence: <span>None</span> · Verified scale: <span>Unproven</span></div>
+        <div class="has-row">
+          <span class="has-tag has-yes">Clean UI ✓</span><span class="has-tag has-yes">Pre-booking ✓</span>
+          <span class="has-tag has-no">CBE ✗</span><span class="has-tag has-no">Proven ops ✗</span>
+        </div>
+        <div class="gap-label">Gap to exploit:</div>
+        <div class="gap-text">More blog content than real ground operations. CBE execution beats their marketing claims.</div>
+      </div>
+      <div class="comp-card">
+        <div class="comp-name">AutoPilot by Cars24 <span style="font-size:10px;background:#FAEEDA;color:#633806;padding:2px 8px;border-radius:10px;margin-left:6px;font-weight:600;">Premium niche</span></div>
+        <div class="comp-sub">Launched 2024 · Cars24 unicorn · ₹149/hr · Gurugram, Mumbai, Bangalore, Hyderabad only</div>
+        <div class="comp-facts">CBE presence: <span>None</span> · Trip insurance: <span>None</span></div>
+        <div class="has-row">
+          <span class="has-tag has-yes">Premium training ✓</span><span class="has-tag has-yes">Branded ✓</span>
+          <span class="has-tag has-no">CBE ✗</span><span class="has-tag has-no">Insurance ✗</span>
+        </div>
+        <div class="gap-label">Gap to exploit:</div>
+        <div class="gap-text">Accident happened — customer paid ₹30,000 out of pocket, zero coverage. Accountability gap is real.</div>
+      </div>
+    </div>
+
+    <div style="margin-top:4px;">
+      <div style="font-size:11px;font-weight:700;color:#666;margin-bottom:8px;text-transform:uppercase;letter-spacing:0.05em;">Local Coimbatore Players — All Stuck at Website + Phone Number</div>
+      <table class="local-table">
+        <thead><tr><th>Company</th><th>Website</th><th>Online Booking</th><th>App</th><th>Live Tracking</th><th>Online Pay</th></tr></thead>
+        <tbody>
+          <tr><td>Zolo Acting Drivers (est. 2015)</td><td class="tick">✓</td><td class="cross">✗ Call only</td><td class="cross">✗</td><td class="cross">✗</td><td class="cross">✗</td></tr>
+          <tr><td>SM Acting Drivers (est. 2018)</td><td class="tick">✓ Basic</td><td class="cross">✗ Call only</td><td class="cross">✗</td><td class="cross">✗</td><td class="cross">✗</td></tr>
+          <tr><td>Santhan Call Drivers</td><td class="tick">✓ Basic</td><td class="cross">✗ Enquiry form</td><td class="cross">✗</td><td class="cross">✗</td><td class="cross">✗</td></tr>
+          <tr><td>Friends Driver</td><td class="tick">✓</td><td class="warn">⚠ WhatsApp only</td><td class="cross">✗</td><td class="cross">✗</td><td class="cross">✗</td></tr>
+          <tr><td>Odhi / SK Call Drivers</td><td class="tick">✓ Info only</td><td class="cross">✗</td><td class="cross">✗</td><td class="cross">✗</td><td class="cross">✗</td></tr>
+          <tr><td>Top4 Call Drivers</td><td class="tick">✓</td><td class="cross">✗</td><td class="warn">⚠ Unverified</td><td class="cross">✗</td><td class="cross">✗</td></tr>
+          <tr style="background:#E1F5EE;"><td><strong>Our Client (after our app)</strong></td><td class="tick" style="color:#085041;font-weight:700;">✓</td><td class="tick" style="color:#085041;font-weight:700;">✓ Instant</td><td class="tick" style="color:#085041;font-weight:700;">✓</td><td class="tick" style="color:#085041;font-weight:700;">✓ Live GPS</td><td class="tick" style="color:#085041;font-weight:700;">✓ UPI+Card</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="page-number">3</div>
+</div>
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- PAGE 4 — INFOGRAPHIC 3: COMPETITOR PROS & CONS -->
+<!-- ══════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-inner">
+    <div class="page-header">
+      <span class="page-header-title">Coimbatore Acting Driver App · Digital Transformation Proposal</span>
+      <span class="page-header-infographic">Infographic 3 of 7</span>
+    </div>
+    <div class="section-badge badge-orange">Competitor Deep Dive</div>
+    <div class="page-title">What the Big 4 Got Right, What They Got Wrong</div>
+    <div class="page-sub">Detailed pros, cons, and the exact gap your client's app will fill that none of these 4 have filled.</div>
+
+    <div class="procon-grid">
+      <div class="procon-card">
+        <div class="procon-head" style="background:#FCEBEB;color:#A32D2D;">DriveU — The Giant with a Reliability Problem</div>
+        <div class="procon-body">
+          <div class="pro-list"><div class="label">Strengths</div>
+            <li>Largest driver network in India</li><li>₹111 Cr revenue, profitable</li><li>Background-verified drivers</li><li>Loyalty coins system</li><li>24/7 support available</li>
+          </div>
+          <div class="con-list"><div class="label">Weaknesses</div>
+            <li>Last-min cancellations = #1 complaint</li><li>Just entered CBE — zero local trust</li><li>No Tamil language UI</li><li>Chat-only, no human phone call</li><li>Metro mindset in Tier-2 city</li>
+          </div>
+        </div>
+        <div class="gap-strip"><strong>Your gap:</strong> Reliability guarantee + Tamil UI + human Tamil phone support</div>
+      </div>
+      <div class="procon-card">
+        <div class="procon-head" style="background:#E1F5EE;color:#085041;">EziDriver — Best Quality, Wrong City</div>
+        <div class="procon-body">
+          <div class="pro-list"><div class="label">Strengths</div>
+            <li>15+ years experience</li><li>37 lakh bookings track record</li><li>SOS safety button</li><li>Driver + cab hire in one app</li><li>Highest satisfaction scores</li>
+          </div>
+          <div class="con-list"><div class="label">Weaknesses</div>
+            <li>Only Bangalore & Chennai</li><li>Zero Coimbatore presence</li><li>Older website UI design</li><li>No corporate portal</li><li>No monthly subscription plan</li>
+          </div>
+        </div>
+        <div class="gap-strip"><strong>Your gap:</strong> Replicate their quality model, deploy it in Coimbatore first</div>
+      </div>
+      <div class="procon-card">
+        <div class="procon-head" style="background:#E6F1FB;color:#0C447C;">uDrivo — Strong Marketing, Weak Execution</div>
+        <div class="procon-body">
+          <div class="pro-list"><div class="label">Strengths</div>
+            <li>Clean modern app UI</li><li>Pre-booking days in advance</li><li>AI matching (planned)</li><li>Eco-friendly positioning</li><li>24/7 availability claimed</li>
+          </div>
+          <div class="con-list"><div class="label">Weaknesses</div>
+            <li>More blog than real operations</li><li>No verified scale data</li><li>Not in Coimbatore at all</li><li>AI matching not live yet</li><li>No Tier-2 city reviews</li>
+          </div>
+        </div>
+        <div class="gap-strip"><strong>Your gap:</strong> Actual CBE execution and real drivers beats their marketing</div>
+      </div>
+      <div class="procon-card">
+        <div class="procon-head" style="background:#FAEEDA;color:#633806;">AutoPilot by Cars24 — Premium but Unaccountable</div>
+        <div class="procon-body">
+          <div class="pro-list"><div class="label">Strengths</div>
+            <li>Cars24 brand credibility</li><li>LMS-based driver training</li><li>Uniformed, professional drivers</li><li>Stringent vetting process</li><li>₹149/hr competitive pricing</li>
+          </div>
+          <div class="con-list"><div class="label">Weaknesses</div>
+            <li>4 metros only — no CBE</li><li>Accident = zero coverage</li><li>Customer paid ₹30K out of pocket</li><li>Cannot choose specific driver</li><li>App-only, no phone booking</li>
+          </div>
+        </div>
+        <div class="gap-strip"><strong>Your gap:</strong> Trip insurance + accountability + Coimbatore-first presence</div>
+      </div>
+    </div>
+
+    <div class="winning-edge" style="margin-top:16px;">
+      <div style="font-size:11px;font-weight:700;color:#666;margin-bottom:10px;text-transform:uppercase;letter-spacing:0.05em;">Your winning edge — 8 things none of the 4 do in Coimbatore</div>
+      <div class="edge-grid">
+        <div class="edge-card"><div class="edge-title">Tamil-first UI</div><div class="edge-desc">Full app in Tamil — industry first in CBE</div></div>
+        <div class="edge-card"><div class="edge-title">Human Tamil support</div><div class="edge-desc">Real person answers in Tamil — not a bot</div></div>
+        <div class="edge-card"><div class="edge-title">No cancellation</div><div class="edge-desc">Confirmed = locked. DriveU's #1 gap</div></div>
+        <div class="edge-card"><div class="edge-title">Trip insurance</div><div class="edge-desc">₹15–50/trip protection — AutoPilot's gap</div></div>
+        <div class="edge-card"><div class="edge-title">Corporate portal</div><div class="edge-desc">GST invoicing for textile/industrial firms</div></div>
+        <div class="edge-card"><div class="edge-title">CBE pricing</div><div class="edge-desc">Tier-2 rates — not metro pricing</div></div>
+        <div class="edge-card"><div class="edge-title">WhatsApp bot</div><div class="edge-desc">Book without downloading the app</div></div>
+        <div class="edge-card"><div class="edge-title">Monthly plan</div><div class="edge-desc">Fixed-rate commute — first digital in CBE</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="page-number">4</div>
+</div>
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- PAGE 5 — INFOGRAPHIC 4: OUR APP FLOW -->
+<!-- ══════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-inner">
+    <div class="page-header">
+      <span class="page-header-title">Coimbatore Acting Driver App · Digital Transformation Proposal</span>
+      <span class="page-header-infographic">Infographic 4 of 7</span>
+    </div>
+    <div class="section-badge badge-green">Our Solution</div>
+    <div class="page-title">How Our Platform Works — Customer, Driver & Admin</div>
+    <div class="page-sub">Three connected flows. Zero manual steps. Every booking handled automatically from request to invoice.</div>
+
+    <div class="three-flows">
+      <div class="flow-col">
+        <div class="flow-head cust-head">Customer Flow</div>
+        <ul class="flow-list" style="background:#f5fefb;">
+          <li><span class="n cust-n">1</span>Download app / WhatsApp bot / website</li>
+          <li><span class="n cust-n">2</span>Register with OTP — 30 seconds</li>
+          <li><span class="n cust-n">3</span>Choose: Local / Outstation / Monthly plan</li>
+          <li><span class="n cust-n">4</span>Enter pickup — CBE landmarks supported</li>
+          <li><span class="n cust-n">5</span>Enter destination + date + time</li>
+          <li><span class="n cust-n">6</span>See available drivers with photo, rating, price</li>
+          <li><span class="n cust-n">7</span>Confirm — pay UPI/card or select cash</li>
+          <li><span class="n cust-n">8</span>Instant confirmation — under 10 seconds</li>
+          <li><span class="n cust-n">9</span>Track driver live on map to pickup</li>
+          <li><span class="n cust-n">10</span>Trip starts — notification sent</li>
+          <li><span class="n cust-n">11</span>Trip ends — digital invoice on WhatsApp</li>
+          <li><span class="n cust-n">12</span>Rate driver 1–5 stars in 10 seconds</li>
+        </ul>
+      </div>
+      <div class="flow-col">
+        <div class="flow-head driv-head">Driver Flow</div>
+        <ul class="flow-list" style="background:#f5f8fe;">
+          <li><span class="n driv-n">1</span>Download driver app — register with docs</li>
+          <li><span class="n driv-n">2</span>Admin verifies in 24–48 hrs — activated</li>
+          <li><span class="n driv-n">3</span>Toggle ONLINE when ready to take trips</li>
+          <li><span class="n driv-n">4</span>Get push notification with full trip details</li>
+          <li><span class="n driv-n">5</span>Accept / decline within 2 minutes</li>
+          <li><span class="n driv-n">6</span>Auto-reassign if no response — reliability</li>
+          <li><span class="n driv-n">7</span>Navigate to customer via in-app map</li>
+          <li><span class="n driv-n">8</span>Tap "Start Trip" when customer boards</li>
+          <li><span class="n driv-n">9</span>Tap "End Trip" when journey complete</li>
+          <li><span class="n driv-n">10</span>View earnings live — today / week / month</li>
+        </ul>
+      </div>
+      <div class="flow-col">
+        <div class="flow-head adm-head">Admin Flow</div>
+        <ul class="flow-list" style="background:#fefdf5;">
+          <li><span class="n adm-n">1</span>See all bookings live — no paper register</li>
+          <li><span class="n adm-n">2</span>Get alert for unassigned bookings</li>
+          <li><span class="n adm-n">3</span>Manually assign driver if needed</li>
+          <li><span class="n adm-n">4</span>Monitor all drivers on live map</li>
+          <li><span class="n adm-n">5</span>View complaints with full trip history</li>
+          <li><span class="n adm-n">6</span>Generate revenue report — 1 click</li>
+          <li><span class="n adm-n">7</span>Set pricing for any zone anytime</li>
+          <li><span class="n adm-n">8</span>Send bulk notification to all users</li>
+          <li><span class="n adm-n">9</span>Manage GST invoices for corporates</li>
+          <li><span class="n adm-n">10</span>Manage monthly plan auto-renewals</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="zero-row">
+      <div class="zero-card" style="background:#FCEBEB;">
+        <div class="zero-n" style="color:#A32D2D;">0</div>
+        <div class="zero-l" style="color:#791F1F;">Manual SMS sent per booking</div>
+      </div>
+      <div class="zero-card" style="background:#FAEEDA;">
+        <div class="zero-n" style="color:#854F0B;">0</div>
+        <div class="zero-l" style="color:#633806;">Paper registers needed</div>
+      </div>
+      <div class="zero-card" style="background:#E1F5EE;">
+        <div class="zero-n" style="color:#085041;">0</div>
+        <div class="zero-l" style="color:#0F6E56;">Missed bookings from missed calls</div>
+      </div>
+    </div>
+  </div>
+  <div class="page-number">5</div>
+</div>
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- PAGE 6 — INFOGRAPHIC 5: KEY FEATURES -->
+<!-- ══════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-inner">
+    <div class="page-header">
+      <span class="page-header-title">Coimbatore Acting Driver App · Digital Transformation Proposal</span>
+      <span class="page-header-infographic">Infographic 5 of 7</span>
+    </div>
+    <div class="section-badge badge-green">Feature Plan</div>
+    <div class="page-title">What We Are Building — 76 Features Across 4 Phases</div>
+    <div class="page-sub">Every feature solves a specific competitor gap or customer pain point. Nothing is added for the sake of it.</div>
+
+    <div class="feat-section">
+      <div class="feat-section-title" style="color:#085041;">Must-Have Core — Phase 1 (Launch)</div>
+      <div class="feat-grid">
+        <div class="feat-item"><div class="feat-dot" style="background:#085041;"></div><div class="feat-text-wrap"><div class="ft">Instant booking confirmation</div><div class="fs">Under 10 seconds vs 45 min manual</div></div></div>
+        <div class="feat-item"><div class="feat-dot" style="background:#085041;"></div><div class="feat-text-wrap"><div class="ft">Live driver GPS tracking</div><div class="fs">Real-time map on customer app</div></div></div>
+        <div class="feat-item"><div class="feat-dot" style="background:#085041;"></div><div class="feat-text-wrap"><div class="ft">Online payment — UPI, GPay, card</div><div class="fs">Razorpay — all India payment methods</div></div></div>
+        <div class="feat-item"><div class="feat-dot" style="background:#085041;"></div><div class="feat-text-wrap"><div class="ft">Driver availability toggle</div><div class="fs">Self-managed — zero staff calls needed</div></div></div>
+        <div class="feat-item"><div class="feat-dot" style="background:#085041;"></div><div class="feat-text-wrap"><div class="ft">Digital invoice via WhatsApp</div><div class="fs">PDF auto-sent after every trip</div></div></div>
+        <div class="feat-item"><div class="feat-dot" style="background:#085041;"></div><div class="feat-text-wrap"><div class="ft">Admin live dashboard</div><div class="fs">Replaces paper register completely</div></div></div>
+      </div>
+    </div>
+
+    <div class="feat-section">
+      <div class="feat-section-title" style="color:#534AB7;">CBE-Exclusive Edge — Phase 1</div>
+      <div class="feat-grid">
+        <div class="feat-item"><div class="feat-dot" style="background:#534AB7;"></div><div class="feat-text-wrap"><div class="ft">Tamil language UI</div><div class="fs">Full app in Tamil — industry first in CBE</div></div></div>
+        <div class="feat-item"><div class="feat-dot" style="background:#534AB7;"></div><div class="feat-text-wrap"><div class="ft">CBE zone-based pricing</div><div class="fs">RS Puram, Gandhipuram, Peelamedu zones</div></div></div>
+        <div class="feat-item"><div class="feat-dot" style="background:#534AB7;"></div><div class="feat-text-wrap"><div class="ft">Coimbatore landmark search</div><div class="fs">CODISSIA, Brookefields, Isha Foundation</div></div></div>
+        <div class="feat-item"><div class="feat-dot" style="background:#534AB7;"></div><div class="feat-text-wrap"><div class="ft">Hill station certified drivers</div><div class="fs">Ooty / Kodaikanal ghat road badge</div></div></div>
+        <div class="feat-item"><div class="feat-dot" style="background:#534AB7;"></div><div class="feat-text-wrap"><div class="ft">WhatsApp bot booking</div><div class="fs">Book without downloading the app</div></div></div>
+        <div class="feat-item"><div class="feat-dot" style="background:#534AB7;"></div><div class="feat-text-wrap"><div class="ft">Human Tamil phone support</div><div class="fs">Real person — not a chatbot</div></div></div>
+      </div>
+    </div>
+
+    <div class="feat-section">
+      <div class="feat-section-title" style="color:#D85A30;">Beating Competitors — Phase 2</div>
+      <div class="feat-grid">
+        <div class="feat-item"><div class="feat-dot" style="background:#D85A30;"></div><div class="feat-text-wrap"><div class="ft">No-cancellation guarantee</div><div class="fs">Confirmed = locked. Fixes DriveU's #1 gap</div></div></div>
+        <div class="feat-item"><div class="feat-dot" style="background:#D85A30;"></div><div class="feat-text-wrap"><div class="ft">Trip insurance — ₹15–₹50/trip</div><div class="fs">Fixes AutoPilot's accountability gap</div></div></div>
+        <div class="feat-item"><div class="feat-dot" style="background:#D85A30;"></div><div class="feat-text-wrap"><div class="ft">Monthly subscription plan</div><div class="fs">Fixed-rate commute — first digital in CBE</div></div></div>
+        <div class="feat-item"><div class="feat-dot" style="background:#D85A30;"></div><div class="feat-text-wrap"><div class="ft">Preferred driver feature</div><div class="fs">Save & re-request favourite driver</div></div></div>
+        <div class="feat-item"><div class="feat-dot" style="background:#D85A30;"></div><div class="feat-text-wrap"><div class="ft">Women safety mode</div><div class="fs">Lady driver filter + emergency contact alert</div></div></div>
+        <div class="feat-item"><div class="feat-dot" style="background:#D85A30;"></div><div class="feat-text-wrap"><div class="ft">SOS emergency button</div><div class="fs">One tap → alert with live location share</div></div></div>
+      </div>
+    </div>
+
+    <div class="feat-section">
+      <div class="feat-section-title" style="color:#0C447C;">Growth & Scale — Phase 3–4</div>
+      <div class="feat-grid">
+        <div class="feat-item"><div class="feat-dot" style="background:#0C447C;"></div><div class="feat-text-wrap"><div class="ft">Corporate portal + GST invoicing</div><div class="fs">For textile mills, IT parks, hospitals in CBE</div></div></div>
+        <div class="feat-item"><div class="feat-dot" style="background:#0C447C;"></div><div class="feat-text-wrap"><div class="ft">Analytics dashboard + heatmap</div><div class="fs">Peak hours, demand zones, top routes</div></div></div>
+        <div class="feat-item"><div class="feat-dot" style="background:#0C447C;"></div><div class="feat-text-wrap"><div class="ft">Multi-city expansion</div><div class="fs">Tiruppur, Erode, Salem — one feature flag</div></div></div>
+        <div class="feat-item"><div class="feat-dot" style="background:#0C447C;"></div><div class="feat-text-wrap"><div class="ft">CAREVIA affiliate portal</div><div class="fs">Referral tracking + commission auto-calc</div></div></div>
+        <div class="feat-item"><div class="feat-dot" style="background:#0C447C;"></div><div class="feat-text-wrap"><div class="ft">Hotel & hospital tie-ins</div><div class="fs">KG Hospital, Kovai Medical, CBE hotels</div></div></div>
+        <div class="feat-item"><div class="feat-dot" style="background:#0C447C;"></div><div class="feat-text-wrap"><div class="ft">IFPO driver certification</div><div class="fs">CAREVIA training integrated in driver app</div></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="page-number">6</div>
+</div>
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- PAGE 7 — INFOGRAPHIC 6: BEFORE vs AFTER -->
+<!-- ══════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-inner">
+    <div class="page-header">
+      <span class="page-header-title">Coimbatore Acting Driver App · Digital Transformation Proposal</span>
+      <span class="page-header-infographic">Infographic 6 of 7</span>
+    </div>
+    <div class="section-badge badge-blue">Transformation</div>
+    <div class="page-title">Before vs After — What Changes When We Digitalize</div>
+    <div class="page-sub">15 key metrics. Every single one flips from a liability into a competitive advantage.</div>
+
+    <table class="ba-table">
+      <thead>
+        <tr>
+          <th class="th-metric" style="width:32%;">Metric</th>
+          <th class="th-before" style="width:34%;">Before — Manual (Today)</th>
+          <th class="th-after" style="width:34%;">After — Our App</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="td-metric">Time to confirm booking</td><td class="td-before">25–45 minutes</td><td class="td-after">Under 10 seconds</td></tr>
+        <tr><td class="td-metric">Booking hours available</td><td class="td-before">9am–9pm (staff hours only)</td><td class="td-after">24 hours, 7 days a week</td></tr>
+        <tr><td class="td-metric">Missed bookings</td><td class="td-before">20–30% of inquiries lost</td><td class="td-after">0% — system captures all</td></tr>
+        <tr><td class="td-metric">Manual SMS per booking</td><td class="td-before">4–6 messages sent by staff</td><td class="td-after">0 — fully automated</td></tr>
+        <tr><td class="td-metric">Payment method</td><td class="td-before">Cash only</td><td class="td-after">Cash + UPI + Card + Wallet</td></tr>
+        <tr><td class="td-metric">Customer tracking</td><td class="td-before">Call to ask "where is driver?"</td><td class="td-after">Live GPS on screen</td></tr>
+        <tr><td class="td-metric">Invoice / receipt</td><td class="td-before">None given</td><td class="td-after">Digital invoice on WhatsApp</td></tr>
+        <tr><td class="td-metric">Driver assignment errors</td><td class="td-before">3–5 errors per week</td><td class="td-after">0 — system prevents double booking</td></tr>
+        <tr><td class="td-metric">Revenue visibility</td><td class="td-before">Count papers at month end</td><td class="td-after">Live dashboard, real-time</td></tr>
+        <tr><td class="td-metric">Repeat customer capture</td><td class="td-before">Word of mouth only</td><td class="td-after">App + loyalty points + referrals</td></tr>
+        <tr><td class="td-metric">Corporate client capability</td><td class="td-before">Cannot offer — no invoices</td><td class="td-after">Full GST invoice + bulk portal</td></tr>
+        <tr><td class="td-metric">Staff workload</td><td class="td-before">100% manual, 4–6 hrs/day</td><td class="td-after">Reduced 80% — system handles it</td></tr>
+        <tr><td class="td-metric">Scalability</td><td class="td-before">Limited to 2–3 staff capacity</td><td class="td-after">Handles 500+ bookings/day</td></tr>
+        <tr><td class="td-metric">Business data & analytics</td><td class="td-before">Zero</td><td class="td-after">Full reports, trends, heatmap</td></tr>
+        <tr><td class="td-metric">Driver earnings visibility</td><td class="td-before">Told by staff at end of day</td><td class="td-after">Live on driver app, anytime</td></tr>
+      </tbody>
+    </table>
+
+    <div class="ba-summary">
+      <div class="ba-sum-card" style="background:#FCEBEB;">
+        <div class="ba-sum-n" style="color:#A32D2D;">45 min</div>
+        <div class="ba-sum-l" style="color:#791F1F;">Current booking wait time</div>
+      </div>
+      <div class="ba-sum-card" style="background:#FAEEDA;">
+        <div class="ba-sum-n" style="color:#854F0B;">30%</div>
+        <div class="ba-sum-l" style="color:#633806;">Bookings lost monthly (est.)</div>
+      </div>
+      <div class="ba-sum-card" style="background:#E1F5EE;">
+        <div class="ba-sum-n" style="color:#085041;">10 sec</div>
+        <div class="ba-sum-l" style="color:#0F6E56;">Booking confirmation after our app</div>
+      </div>
+    </div>
+  </div>
+  <div class="page-number">7</div>
+</div>
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- PAGE 8 — INFOGRAPHIC 7: BUSINESS GROWTH -->
+<!-- ══════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-inner">
+    <div class="page-header">
+      <span class="page-header-title">Coimbatore Acting Driver App · Digital Transformation Proposal</span>
+      <span class="page-header-infographic">Infographic 7 of 7</span>
+    </div>
+    <div class="section-badge badge-purple">Business Growth</div>
+    <div class="page-title">How Digitalization Grows This Business — The Numbers</div>
+    <div class="page-sub">Current manual state vs projected digital state, new revenue streams unlocked, and the 12-month growth timeline.</div>
+
+    <div class="growth-cols">
+      <div class="growth-col">
+        <div class="g-title">Current State — Manual Business Today</div>
+        <div class="g-row before-row"><span class="g-label">Daily bookings handled</span><span class="g-val">8–15</span></div>
+        <div class="g-row before-row"><span class="g-label">Monthly revenue (est.)</span><span class="g-val">₹1.2L–₹2.5L</span></div>
+        <div class="g-row before-row"><span class="g-label">Booking conversion rate</span><span class="g-val">~60%</span></div>
+        <div class="g-row before-row"><span class="g-label">Customer retention data</span><span class="g-val">Unknown</span></div>
+        <div class="g-row before-row"><span class="g-label">Corporate clients</span><span class="g-val">0</span></div>
+        <div class="g-row before-row"><span class="g-label">Operating hours</span><span class="g-val">12 hrs/day</span></div>
+      </div>
+      <div class="growth-col">
+        <div class="g-title">After App — Year 1 Projection</div>
+        <div class="g-row after-row"><span class="g-label">Daily bookings capacity</span><span class="g-val">50–100+</span></div>
+        <div class="g-row after-row"><span class="g-label">Monthly revenue (est.)</span><span class="g-val">₹4L–₹8L</span></div>
+        <div class="g-row after-row"><span class="g-label">Booking conversion rate</span><span class="g-val">85–90%</span></div>
+        <div class="g-row after-row"><span class="g-label">Customer retention</span><span class="g-val">65–70%</span></div>
+        <div class="g-row after-row"><span class="g-label">Corporate clients</span><span class="g-val">3–7 signed</span></div>
+        <div class="g-row after-row"><span class="g-label">Operating hours</span><span class="g-val">24/7</span></div>
+      </div>
+    </div>
+
+    <div class="revenue-streams">
+      <div style="font-size:11px;font-weight:700;color:#666;margin-bottom:10px;text-transform:uppercase;letter-spacing:0.05em;">New Revenue Streams Unlocked by the App</div>
+      <div class="stream-grid">
+        <div class="stream-card"><div class="stream-name">Per-booking commission</div><div class="stream-desc">Now captured 100% — no missed bookings from missed calls</div></div>
+        <div class="stream-card"><div class="stream-name">Monthly subscription plans</div><div class="stream-desc">Recurring predictable revenue — first digital in CBE</div></div>
+        <div class="stream-card"><div class="stream-name">Corporate retainers</div><div class="stream-desc">High-value B2B contracts with textile mills, IT parks</div></div>
+        <div class="stream-card"><div class="stream-name">Trip insurance cut</div><div class="stream-desc">Small per-booking — scales with volume growth</div></div>
+        <div class="stream-card"><div class="stream-name">Hotel & hospital tie-ins</div><div class="stream-desc">Partners send guests — commission paid back to them</div></div>
+        <div class="stream-card"><div class="stream-name">CAREVIA affiliate revenue</div><div class="stream-desc">IFPO-certified drivers earn premium — shared with CAREVIA</div></div>
+      </div>
+    </div>
+
+    <div class="timeline-section">
+      <div style="font-size:11px;font-weight:700;color:#666;margin-bottom:10px;text-transform:uppercase;letter-spacing:0.05em;">12-Month Growth Timeline</div>
+      <div class="timeline-grid">
+        <div class="tl-card" style="background:#FAECE7;">
+          <div class="tl-mo" style="color:#993C1D;">Month 1–2</div>
+          <div class="tl-items" style="color:#712B13;">App launch · 20–30 drivers · First 100 customers</div>
+          <div class="tl-target" style="color:#D85A30;">₹1.5L/mo</div>
+        </div>
+        <div class="tl-card" style="background:#FAEEDA;">
+          <div class="tl-mo" style="color:#854F0B;">Month 3–4</div>
+          <div class="tl-items" style="color:#633806;">50+ drivers · 500+ users · First corporate client signed</div>
+          <div class="tl-target" style="color:#BA7517;">₹3L–5L/mo</div>
+        </div>
+        <div class="tl-card" style="background:#E1F5EE;">
+          <div class="tl-mo" style="color:#085041;">Month 5–6</div>
+          <div class="tl-items" style="color:#0F6E56;">Monthly plans live · 1,000+ users · WhatsApp bot active</div>
+          <div class="tl-target" style="color:#1D9E75;">₹5L–8L/mo</div>
+        </div>
+        <div class="tl-card" style="background:#EEEDFE;">
+          <div class="tl-mo" style="color:#3C3489;">Month 7–12</div>
+          <div class="tl-items" style="color:#534AB7;">150+ drivers · 5,000+ users · Tiruppur/Erode expansion</div>
+          <div class="tl-target" style="color:#7F77DD;">₹12L–20L/mo</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="page-number">8</div>
+</div>
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- PAGE 9 — PHASE PLAN & INVESTMENT -->
+<!-- ══════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-inner">
+    <div class="page-header">
+      <span class="page-header-title">Coimbatore Acting Driver App · Digital Transformation Proposal</span>
+      <span class="page-header-infographic">Investment Plan</span>
+    </div>
+    <div class="section-badge badge-dark">Investment Plan</div>
+    <div class="page-title">4 Phases · 12 Months · Full Delivery</div>
+    <div class="page-sub">Phased payment — client pays per phase as each delivers working software. No upfront bulk payment.</div>
+
+    <div style="margin-bottom:20px;">
+      <div class="phase-row">
+        <div class="phase-tag-cell" style="background:#FAECE7;color:#993C1D;">Phase 1<br><span style="font-size:9px;font-weight:400;">Mo 1–2</span></div>
+        <div class="phase-content">
+          <div class="phase-name">Foundation — Get the Business Digital, Fast</div>
+          <div class="phase-desc">Customer app on Play Store · Driver app · Admin dashboard · WhatsApp notifications · UPI payments · Live tracking · Digital invoices · Zero manual SMS</div>
+        </div>
+        <div class="phase-cost-cell"><div class="phase-cost-n">₹2.5L–₹4.5L</div><div class="phase-cost-l">Dev cost</div></div>
+      </div>
+      <div class="phase-row">
+        <div class="phase-tag-cell" style="background:#FAEEDA;color:#854F0B;">Phase 2<br><span style="font-size:9px;font-weight:400;">Mo 3–4</span></div>
+        <div class="phase-content">
+          <div class="phase-name">Compete — Beat Every Local Coimbatore Competitor</div>
+          <div class="phase-desc">Tamil language UI · WhatsApp bot booking · Monthly subscription plan · No-cancellation guarantee · Trip insurance · SOS button · Women safety mode · Preferred driver</div>
+        </div>
+        <div class="phase-cost-cell"><div class="phase-cost-n">₹1.1L–₹2L</div><div class="phase-cost-l">Dev cost</div></div>
+      </div>
+      <div class="phase-row">
+        <div class="phase-tag-cell" style="background:#E1F5EE;color:#085041;">Phase 3<br><span style="font-size:9px;font-weight:400;">Mo 5–6</span></div>
+        <div class="phase-content">
+          <div class="phase-name">Grow — Corporate Revenue & Analytics</div>
+          <div class="phase-desc">Corporate portal · GST invoicing · Analytics + heatmap · Driver training (CAREVIA IFPO) · Incentive system · In-app chat · Weekly revenue reports to owner</div>
+        </div>
+        <div class="phase-cost-cell"><div class="phase-cost-n">₹1.3L–₹2.4L</div><div class="phase-cost-l">Dev cost</div></div>
+      </div>
+      <div class="phase-row">
+        <div class="phase-tag-cell" style="background:#EEEDFE;color:#3C3489;">Phase 4<br><span style="font-size:9px;font-weight:400;">Mo 7–12</span></div>
+        <div class="phase-content">
+          <div class="phase-name">Scale — Multi-City, CAREVIA Affiliate, Loyalty Empire</div>
+          <div class="phase-desc">Tiruppur + Erode go live · CAREVIA affiliate portal · Loyalty tiers (Silver/Gold/Platinum) · SEO landing page · Hotel/hospital tie-ins · AI driver matching</div>
+        </div>
+        <div class="phase-cost-cell"><div class="phase-cost-n">₹2.2L–₹4L</div><div class="phase-cost-l">Dev cost</div></div>
+      </div>
+    </div>
+
+    <div class="total-box">
+      <div class="total-left">
+        <div class="tl-label">Total investment across all 4 phases</div>
+        <div class="tl-val">₹7.2 Lakhs – ₹12.9 Lakhs</div>
+      </div>
+      <div class="total-right">
+        <div class="tr-label">Monthly maintenance fee (your ongoing revenue)</div>
+        <div class="tr-val">₹8,000 – ₹15,000 / month</div>
+      </div>
+    </div>
+
+    <div style="margin-top:20px;">
+      <div style="font-size:11px;font-weight:700;color:#666;margin-bottom:10px;text-transform:uppercase;letter-spacing:0.05em;">Coimbatore Market Opportunity</div>
+      <div class="market-grid">
+        <div class="market-card"><div class="market-n">22 Lakh</div><div class="market-l">Coimbatore population — growing urban car ownership</div></div>
+        <div class="market-card"><div class="market-n">25 Lakh+</div><div class="market-l">Registered vehicles in Coimbatore district</div></div>
+        <div class="market-card"><div class="market-n">12%</div><div class="market-l">Annual car ownership growth rate in CBE</div></div>
+        <div class="market-card"><div class="market-n">0</div><div class="market-l">Existing digital acting driver platforms in CBE — first mover opportunity</div></div>
+      </div>
+    </div>
+
+    <div style="margin-top:20px;background:#f9f8f5;border-radius:8px;padding:16px 20px;border-left:4px solid #D85A30;">
+      <div style="font-size:12px;font-weight:700;color:#1a1a18;margin-bottom:6px;">Why Act Now — The First-Mover Window</div>
+      <div style="font-size:12px;color:#555;line-height:1.6;">DriveU just entered Coimbatore in November 2025. They are still building driver supply and local trust. This is a 6–12 month window to establish your client as the dominant local digital platform before DriveU consolidates its CBE presence. Every month of delay narrows this window. The local competitors are all still on phone + paper — your client can leapfrog all of them in one move.</div>
+    </div>
+  </div>
+  <div class="page-number">9</div>
+</div>
+
+</body>
+</html>
